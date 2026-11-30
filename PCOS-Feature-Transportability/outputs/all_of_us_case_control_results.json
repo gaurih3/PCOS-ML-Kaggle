@@ -1,0 +1,215 @@
+{
+  "design": {
+    "case_index": "first recorded PCOS diagnosis",
+    "control_index": "deterministic pseudo-index within a >=24-month observation period",
+    "age_range": "18-45 years at index",
+    "lookback": "730 days before index; index day excluded",
+    "matching": "up to 4 controls per case within exact age and index-year strata",
+    "pregnancy_exclusion": "pregnancy-related condition within 280 days before through 7 days after index",
+    "participant_level_data_saved": false
+  },
+  "cohort_counts": {
+    "controls": 20315,
+    "cases": 5079
+  },
+  "feature_availability": {
+    "controls": {
+      "age_at_index": {
+        "available_n": 20315,
+        "available_percent": 100.0
+      },
+      "bmi": {
+        "available_n": 10187,
+        "available_percent": 50.145212896874234
+      },
+      "systolic_bp": {
+        "available_n": 11359,
+        "available_percent": 55.914349003199604
+      },
+      "diastolic_bp": {
+        "available_n": 11333,
+        "available_percent": 55.786364755107066
+      }
+    },
+    "cases": {
+      "age_at_index": {
+        "available_n": 5079,
+        "available_percent": 100.0
+      },
+      "bmi": {
+        "available_n": 3706,
+        "available_percent": 72.96711951171491
+      },
+      "systolic_bp": {
+        "available_n": 4103,
+        "available_percent": 80.78361882260288
+      },
+      "diastolic_bp": {
+        "available_n": 4100,
+        "available_percent": 80.72455207718055
+      }
+    }
+  },
+  "routine_feature_model": {
+    "random_seed": 42,
+    "test_fraction": 0.2,
+    "decision_threshold": 0.5,
+    "development_patients": 20315,
+    "untouched_test_patients": 5079,
+    "development_cv_auroc_mean": 0.7134062609588201,
+    "development_cv_auroc_sd": 0.011049079007643375,
+    "test_auroc": 0.7114306706769948,
+    "test_pr_auc": 0.3915958954246296,
+    "test_brier_score": 0.14403593889584448,
+    "test_accuracy": 0.8027170702894271,
+    "test_balanced_accuracy": 0.5386292856021597,
+    "test_sensitivity": 0.0984251968503937,
+    "test_specificity": 0.9788333743539257,
+    "confusion_matrix": {
+      "tn": 3977,
+      "fp": 86,
+      "fn": 916,
+      "tp": 100
+    }
+  },
+  "feature_distributions": {
+    "overall": {
+      "age_at_index": {
+        "available_n": 25394,
+        "missing_n": 0,
+        "mean": 31.275734425454832,
+        "sd": 6.782351198385749,
+        "median": 31.0,
+        "q1": 26.0,
+        "q3": 36.0,
+        "minimum": 18.0,
+        "maximum": 45.0
+      },
+      "bmi": {
+        "available_n": 13893,
+        "missing_n": 11501,
+        "mean": 31.55830299257896,
+        "sd": 9.857131905302088,
+        "median": 29.51,
+        "q1": 24.09,
+        "q3": 37.1,
+        "minimum": 10.51,
+        "maximum": 99.65
+      },
+      "systolic_bp": {
+        "available_n": 15462,
+        "missing_n": 9932,
+        "mean": 119.09238778941922,
+        "sd": 14.490999091036265,
+        "median": 118.0,
+        "q1": 109.5,
+        "q3": 127.5,
+        "minimum": 74.0,
+        "maximum": 225.0
+      },
+      "diastolic_bp": {
+        "available_n": 15433,
+        "missing_n": 9961,
+        "mean": 75.3379433681073,
+        "sd": 10.534629980127574,
+        "median": 75.0,
+        "q1": 68.0,
+        "q3": 82.0,
+        "minimum": 32.0,
+        "maximum": 149.0
+      }
+    },
+    "controls": {
+      "age_at_index": {
+        "available_n": 20315,
+        "missing_n": 0,
+        "mean": 31.27580605463943,
+        "sd": 6.782379551268606,
+        "median": 31.0,
+        "q1": 26.0,
+        "q3": 36.0,
+        "minimum": 18.0,
+        "maximum": 45.0
+      },
+      "bmi": {
+        "available_n": 10187,
+        "missing_n": 10128,
+        "mean": 29.824018684119455,
+        "sd": 8.989072817694717,
+        "median": 27.7,
+        "q1": 23.3,
+        "q3": 34.46,
+        "minimum": 10.51,
+        "maximum": 99.65
+      },
+      "systolic_bp": {
+        "available_n": 11359,
+        "missing_n": 8956,
+        "mean": 118.10960471872524,
+        "sd": 14.346955842178417,
+        "median": 117.0,
+        "q1": 108.0,
+        "q3": 126.0,
+        "minimum": 74.0,
+        "maximum": 222.0
+      },
+      "diastolic_bp": {
+        "available_n": 11333,
+        "missing_n": 8982,
+        "mean": 74.74807906114886,
+        "sd": 10.537486498114685,
+        "median": 74.0,
+        "q1": 68.0,
+        "q3": 81.0,
+        "minimum": 32.0,
+        "maximum": 139.0
+      }
+    },
+    "cases": {
+      "age_at_index": {
+        "available_n": 5079,
+        "missing_n": 0,
+        "mean": 31.275447922819453,
+        "sd": 6.782905562400773,
+        "median": 31.0,
+        "q1": 26.0,
+        "q3": 36.0,
+        "minimum": 18.0,
+        "maximum": 45.0
+      },
+      "bmi": {
+        "available_n": 3706,
+        "missing_n": 1373,
+        "mean": 36.3254789910347,
+        "sd": 10.543439363466897,
+        "median": 35.395,
+        "q1": 28.7525,
+        "q3": 42.29,
+        "minimum": 14.42,
+        "maximum": 98.88
+      },
+      "systolic_bp": {
+        "available_n": 4103,
+        "missing_n": 976,
+        "mean": 121.81318547404338,
+        "sd": 14.541761819922844,
+        "median": 120.0,
+        "q1": 112.0,
+        "q3": 130.0,
+        "minimum": 79.0,
+        "maximum": 225.0
+      },
+      "diastolic_bp": {
+        "available_n": 4100,
+        "missing_n": 979,
+        "mean": 76.96841463414634,
+        "sd": 10.35461341406104,
+        "median": 77.0,
+        "q1": 70.0,
+        "q3": 83.0,
+        "minimum": 44.0,
+        "maximum": 149.0
+      }
+    }
+  }
+}

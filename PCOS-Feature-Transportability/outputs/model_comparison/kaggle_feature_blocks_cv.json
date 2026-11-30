@@ -1,0 +1,529 @@
+{
+  "analysis": "Kaggle development-only feature-block comparison",
+  "analysis_role": "explanatory development analysis; not final model selection",
+  "input_file": "outputs/cleaned_datasets/kaggle_cleaned.csv",
+  "output_file": "outputs/model_comparison/kaggle_feature_blocks_cv.json",
+  "random_seed": 42,
+  "final_test_set_accessed": false,
+  "final_test_set_note": "The original deterministic split was recreated solely to set aside the same locked test rows. No test outcomes, predictions, or performance metrics were inspected.",
+  "cohort_audit": {
+    "source_rows": 541,
+    "eligible_rows": 333,
+    "eligible_controls": 221,
+    "eligible_cases": 112,
+    "development_rows": 266,
+    "development_controls": 177,
+    "development_cases": 89,
+    "locked_test_rows_set_aside": 67,
+    "values_set_missing_by_plausibility_rule": {
+      "bmi": 0,
+      "systolic_bp": 1,
+      "diastolic_bp": 1
+    }
+  },
+  "feature_block_audit": {
+    "feature_count": 39,
+    "block_feature_counts": {
+      "routine": 4,
+      "general_clinical_anthropometric": 11,
+      "symptoms_menstrual": 7,
+      "laboratory": 12,
+      "imaging": 5
+    },
+    "duplicate_features_across_blocks": [],
+    "blocks_are_disjoint": true,
+    "all_39_full_model_predictors_accounted_for": true
+  },
+  "feature_blocks": {
+    "routine": [
+      "Age (yrs)",
+      "BMI",
+      "BP_Systolic (mmHg)",
+      "BP_Diastolic (mmHg)"
+    ],
+    "general_clinical_anthropometric": [
+      "Weight (Kg)",
+      "Height(Cm)",
+      "Pulse rate(bpm)",
+      "RR (breaths/min)",
+      "Marriage Status (Yrs)",
+      "No. of abortions",
+      "Hip(inch)",
+      "Waist(inch)",
+      "Waist:Hip Ratio",
+      "Fast food (Y/N)",
+      "Reg.Exercise(Y/N)"
+    ],
+    "symptoms_menstrual": [
+      "Cycle(R/I)",
+      "Cycle length(days)",
+      "Weight gain(Y/N)",
+      "Hair growth (Y/N)",
+      "Skin darkening (Y/N)",
+      "Hair loss(Y/N)",
+      "Pimples(Y/N)"
+    ],
+    "laboratory": [
+      "Hb(g/dl)",
+      "I beta-HCG(mIU/mL)",
+      "II beta-HCG(mIU/mL)",
+      "FSH(mIU/mL)",
+      "LH(mIU/mL)",
+      "FSH/LH",
+      "TSH (mIU/L)",
+      "AMH(ng/mL)",
+      "PRL(ng/mL)",
+      "Vit D3 (ng/mL)",
+      "PRG(ng/mL)",
+      "RBS(mg/dl)"
+    ],
+    "imaging": [
+      "Follicle No. (L)",
+      "Follicle No. (R)",
+      "Avg. F size (L) (mm)",
+      "Avg. F size (R) (mm)",
+      "Endometrium (mm)"
+    ]
+  },
+  "cross_validation": {
+    "method": "RepeatedStratifiedKFold",
+    "splits": 5,
+    "repeats": 10,
+    "shared_fold_count": 50,
+    "same_splits_used_for_every_model": true,
+    "preprocessing_fitted_within_each_training_fold": true
+  },
+  "models": {
+    "routine": {
+      "feature_count": 4,
+      "features": [
+        "Age (yrs)",
+        "BMI",
+        "BP_Systolic (mmHg)",
+        "BP_Diastolic (mmHg)"
+      ],
+      "repeated_cv_metrics": {
+        "auroc": {
+          "mean": 0.7046141456582632,
+          "sd": 0.06349696830629953,
+          "minimum": 0.5931372549019608,
+          "maximum": 0.8317460317460317
+        },
+        "pr_auc": {
+          "mean": 0.5526132431076026,
+          "sd": 0.08405549507848653,
+          "minimum": 0.4253068698415571,
+          "maximum": 0.754653515957742
+        },
+        "balanced_accuracy": {
+          "mean": 0.5755247432306255,
+          "sd": 0.04404215099005302,
+          "minimum": 0.4722222222222222,
+          "maximum": 0.6666666666666666
+        },
+        "brier_score": {
+          "mean": 0.20175555046118837,
+          "sd": 0.015496666583020019,
+          "minimum": 0.17324036554319,
+          "maximum": 0.2302466967924713
+        }
+      }
+    },
+    "routine_plus_general": {
+      "feature_count": 15,
+      "features": [
+        "Age (yrs)",
+        "BMI",
+        "BP_Systolic (mmHg)",
+        "BP_Diastolic (mmHg)",
+        "Weight (Kg)",
+        "Height(Cm)",
+        "Pulse rate(bpm)",
+        "RR (breaths/min)",
+        "Marriage Status (Yrs)",
+        "No. of abortions",
+        "Hip(inch)",
+        "Waist(inch)",
+        "Waist:Hip Ratio",
+        "Fast food (Y/N)",
+        "Reg.Exercise(Y/N)"
+      ],
+      "repeated_cv_metrics": {
+        "auroc": {
+          "mean": 0.7710340284261852,
+          "sd": 0.06263029916535376,
+          "minimum": 0.6285714285714286,
+          "maximum": 0.946031746031746
+        },
+        "pr_auc": {
+          "mean": 0.6932270130028066,
+          "sd": 0.08324098311849239,
+          "minimum": 0.5127854557492759,
+          "maximum": 0.939800175669741
+        },
+        "balanced_accuracy": {
+          "mean": 0.6997096171802056,
+          "sd": 0.06612475214161857,
+          "minimum": 0.5944444444444444,
+          "maximum": 0.9166666666666667
+        },
+        "brier_score": {
+          "mean": 0.17530928040727228,
+          "sd": 0.02464225299280323,
+          "minimum": 0.11178948321370281,
+          "maximum": 0.22435375977541888
+        }
+      }
+    },
+    "routine_plus_symptoms": {
+      "feature_count": 11,
+      "features": [
+        "Age (yrs)",
+        "BMI",
+        "BP_Systolic (mmHg)",
+        "BP_Diastolic (mmHg)",
+        "Cycle(R/I)",
+        "Cycle length(days)",
+        "Weight gain(Y/N)",
+        "Hair growth (Y/N)",
+        "Skin darkening (Y/N)",
+        "Hair loss(Y/N)",
+        "Pimples(Y/N)"
+      ],
+      "repeated_cv_metrics": {
+        "auroc": {
+          "mean": 0.8916828509181449,
+          "sd": 0.04856299200942715,
+          "minimum": 0.7777777777777778,
+          "maximum": 0.9746031746031746
+        },
+        "pr_auc": {
+          "mean": 0.8356154813126515,
+          "sd": 0.07278944743228022,
+          "minimum": 0.6821653983001501,
+          "maximum": 0.963720754002084
+        },
+        "balanced_accuracy": {
+          "mean": 0.8253725490196078,
+          "sd": 0.04761606663217039,
+          "minimum": 0.7214285714285714,
+          "maximum": 0.9301587301587302
+        },
+        "brier_score": {
+          "mean": 0.11432156991688835,
+          "sd": 0.025783699210647704,
+          "minimum": 0.06676195477930054,
+          "maximum": 0.16973302717873637
+        }
+      }
+    },
+    "routine_plus_labs": {
+      "feature_count": 16,
+      "features": [
+        "Age (yrs)",
+        "BMI",
+        "BP_Systolic (mmHg)",
+        "BP_Diastolic (mmHg)",
+        "Hb(g/dl)",
+        "I beta-HCG(mIU/mL)",
+        "II beta-HCG(mIU/mL)",
+        "FSH(mIU/mL)",
+        "LH(mIU/mL)",
+        "FSH/LH",
+        "TSH (mIU/L)",
+        "AMH(ng/mL)",
+        "PRL(ng/mL)",
+        "Vit D3 (ng/mL)",
+        "PRG(ng/mL)",
+        "RBS(mg/dl)"
+      ],
+      "repeated_cv_metrics": {
+        "auroc": {
+          "mean": 0.6873235553480651,
+          "sd": 0.06976989116485213,
+          "minimum": 0.5031746031746032,
+          "maximum": 0.8301587301587301
+        },
+        "pr_auc": {
+          "mean": 0.5514577986363146,
+          "sd": 0.08552249518203349,
+          "minimum": 0.35356752482615383,
+          "maximum": 0.7663597023891143
+        },
+        "balanced_accuracy": {
+          "mean": 0.5984220354808589,
+          "sd": 0.04885378086685428,
+          "minimum": 0.4632352941176471,
+          "maximum": 0.6936507936507936
+        },
+        "brier_score": {
+          "mean": 0.21109665952234966,
+          "sd": 0.025413076338815736,
+          "minimum": 0.16974185948489337,
+          "maximum": 0.2810681064073274
+        }
+      }
+    },
+    "routine_plus_imaging": {
+      "feature_count": 9,
+      "features": [
+        "Age (yrs)",
+        "BMI",
+        "BP_Systolic (mmHg)",
+        "BP_Diastolic (mmHg)",
+        "Follicle No. (L)",
+        "Follicle No. (R)",
+        "Avg. F size (L) (mm)",
+        "Avg. F size (R) (mm)",
+        "Endometrium (mm)"
+      ],
+      "repeated_cv_metrics": {
+        "auroc": {
+          "mean": 0.902089117128333,
+          "sd": 0.048448768042129914,
+          "minimum": 0.7904761904761904,
+          "maximum": 0.9793650793650793
+        },
+        "pr_auc": {
+          "mean": 0.857401123443188,
+          "sd": 0.06505365475928934,
+          "minimum": 0.7043840089405541,
+          "maximum": 0.9683503836317137
+        },
+        "balanced_accuracy": {
+          "mean": 0.8193622782446311,
+          "sd": 0.057264691554180305,
+          "minimum": 0.6388888888888888,
+          "maximum": 0.9293650793650794
+        },
+        "brier_score": {
+          "mean": 0.11368842342827667,
+          "sd": 0.030599751970349,
+          "minimum": 0.05679015552697087,
+          "maximum": 0.18974217890391656
+        }
+      }
+    },
+    "all_features": {
+      "feature_count": 39,
+      "features": [
+        "Age (yrs)",
+        "BMI",
+        "BP_Systolic (mmHg)",
+        "BP_Diastolic (mmHg)",
+        "Weight (Kg)",
+        "Height(Cm)",
+        "Pulse rate(bpm)",
+        "RR (breaths/min)",
+        "Marriage Status (Yrs)",
+        "No. of abortions",
+        "Hip(inch)",
+        "Waist(inch)",
+        "Waist:Hip Ratio",
+        "Fast food (Y/N)",
+        "Reg.Exercise(Y/N)",
+        "Cycle(R/I)",
+        "Cycle length(days)",
+        "Weight gain(Y/N)",
+        "Hair growth (Y/N)",
+        "Skin darkening (Y/N)",
+        "Hair loss(Y/N)",
+        "Pimples(Y/N)",
+        "Hb(g/dl)",
+        "I beta-HCG(mIU/mL)",
+        "II beta-HCG(mIU/mL)",
+        "FSH(mIU/mL)",
+        "LH(mIU/mL)",
+        "FSH/LH",
+        "TSH (mIU/L)",
+        "AMH(ng/mL)",
+        "PRL(ng/mL)",
+        "Vit D3 (ng/mL)",
+        "PRG(ng/mL)",
+        "RBS(mg/dl)",
+        "Follicle No. (L)",
+        "Follicle No. (R)",
+        "Avg. F size (L) (mm)",
+        "Avg. F size (R) (mm)",
+        "Endometrium (mm)"
+      ],
+      "repeated_cv_metrics": {
+        "auroc": {
+          "mean": 0.9238771656810872,
+          "sd": 0.04995454308780153,
+          "minimum": 0.8063492063492064,
+          "maximum": 1.0
+        },
+        "pr_auc": {
+          "mean": 0.877968013851501,
+          "sd": 0.076945605339957,
+          "minimum": 0.6677656865913492,
+          "maximum": 1.0
+        },
+        "balanced_accuracy": {
+          "mean": 0.8427264239028947,
+          "sd": 0.05893833786920567,
+          "minimum": 0.7222222222222222,
+          "maximum": 0.9857142857142858
+        },
+        "brier_score": {
+          "mean": 0.10210876639820633,
+          "sd": 0.03591950197690236,
+          "minimum": 0.02642445187951345,
+          "maximum": 0.17115025627649202
+        }
+      }
+    }
+  },
+  "paired_gains_over_routine": {
+    "routine_plus_general": {
+      "auroc_gain_over_routine": {
+        "mean": 0.06641988276792196,
+        "sd": 0.06307880609634066,
+        "empirical_2_5_percentile": -0.050595238095238,
+        "empirical_97_5_percentile": 0.1682440476190476,
+        "fraction_of_repeated_folds_above_zero": 0.82
+      },
+      "pr_auc_gain_over_routine": {
+        "mean": 0.140613769895204,
+        "sd": 0.10116279221028399,
+        "empirical_2_5_percentile": -0.049072146000474395,
+        "empirical_97_5_percentile": 0.3276125637958979,
+        "fraction_of_repeated_folds_above_zero": 0.92
+      },
+      "balanced_accuracy_gain_over_routine": {
+        "mean": 0.12418487394957983,
+        "sd": 0.08059416924003772,
+        "empirical_2_5_percentile": -0.022757936507936512,
+        "empirical_97_5_percentile": 0.29157738095238095,
+        "fraction_of_repeated_folds_above_zero": 0.94
+      }
+    },
+    "routine_plus_symptoms": {
+      "auroc_gain_over_routine": {
+        "mean": 0.18706870525988173,
+        "sd": 0.0642514437774221,
+        "empirical_2_5_percentile": 0.07234126984126983,
+        "empirical_97_5_percentile": 0.2759906045751634,
+        "fraction_of_repeated_folds_above_zero": 1.0
+      },
+      "pr_auc_gain_over_routine": {
+        "mean": 0.2830022382050488,
+        "sd": 0.10575751906702045,
+        "empirical_2_5_percentile": 0.055542629539437866,
+        "empirical_97_5_percentile": 0.4338122199944552,
+        "fraction_of_repeated_folds_above_zero": 1.0
+      },
+      "balanced_accuracy_gain_over_routine": {
+        "mean": 0.24984780578898227,
+        "sd": 0.06578993462935659,
+        "empirical_2_5_percentile": 0.16587301587301595,
+        "empirical_97_5_percentile": 0.3876984126984127,
+        "fraction_of_repeated_folds_above_zero": 1.0
+      }
+    },
+    "routine_plus_labs": {
+      "auroc_gain_over_routine": {
+        "mean": -0.01729059031019817,
+        "sd": 0.06362838223919874,
+        "empirical_2_5_percentile": -0.15043650793650787,
+        "empirical_97_5_percentile": 0.07983841684822088,
+        "fraction_of_repeated_folds_above_zero": 0.5
+      },
+      "pr_auc_gain_over_routine": {
+        "mean": -0.001155444471288054,
+        "sd": 0.09222525929610322,
+        "empirical_2_5_percentile": -0.1748431289984512,
+        "empirical_97_5_percentile": 0.13110084776998138,
+        "fraction_of_repeated_folds_above_zero": 0.62
+      },
+      "balanced_accuracy_gain_over_routine": {
+        "mean": 0.022897292250233424,
+        "sd": 0.061837874321123254,
+        "empirical_2_5_percentile": -0.08109126984126985,
+        "empirical_97_5_percentile": 0.13337418300653595,
+        "fraction_of_repeated_folds_above_zero": 0.64
+      }
+    },
+    "routine_plus_imaging": {
+      "auroc_gain_over_routine": {
+        "mean": 0.1974749714700695,
+        "sd": 0.05735868534756618,
+        "empirical_2_5_percentile": 0.08714285714285716,
+        "empirical_97_5_percentile": 0.30277777777777776,
+        "fraction_of_repeated_folds_above_zero": 1.0
+      },
+      "pr_auc_gain_over_routine": {
+        "mean": 0.3047878803355854,
+        "sd": 0.09362270162917126,
+        "empirical_2_5_percentile": 0.107871866668265,
+        "empirical_97_5_percentile": 0.46199286092613073,
+        "fraction_of_repeated_folds_above_zero": 1.0
+      },
+      "balanced_accuracy_gain_over_routine": {
+        "mean": 0.2438375350140056,
+        "sd": 0.07457985929299306,
+        "empirical_2_5_percentile": 0.10444444444444444,
+        "empirical_97_5_percentile": 0.3709920634920635,
+        "fraction_of_repeated_folds_above_zero": 1.0
+      }
+    },
+    "all_features": {
+      "auroc_gain_over_routine": {
+        "mean": 0.21926302002282394,
+        "sd": 0.0679282332630213,
+        "empirical_2_5_percentile": 0.1053571428571429,
+        "empirical_97_5_percentile": 0.34619047619047627,
+        "fraction_of_repeated_folds_above_zero": 1.0
+      },
+      "pr_auc_gain_over_routine": {
+        "mean": 0.3253547707438984,
+        "sd": 0.1157903114716955,
+        "empirical_2_5_percentile": 0.08015165647369998,
+        "empirical_97_5_percentile": 0.49904030493511253,
+        "fraction_of_repeated_folds_above_zero": 1.0
+      },
+      "balanced_accuracy_gain_over_routine": {
+        "mean": 0.26720168067226896,
+        "sd": 0.07890982495994782,
+        "empirical_2_5_percentile": 0.14875933706816072,
+        "empirical_97_5_percentile": 0.4634722222222222,
+        "fraction_of_repeated_folds_above_zero": 1.0
+      }
+    }
+  },
+  "ranking_by_mean_repeated_cv_auroc": [
+    {
+      "model": "all_features",
+      "mean_auroc": 0.9238771656810872
+    },
+    {
+      "model": "routine_plus_imaging",
+      "mean_auroc": 0.902089117128333
+    },
+    {
+      "model": "routine_plus_symptoms",
+      "mean_auroc": 0.8916828509181449
+    },
+    {
+      "model": "routine_plus_general",
+      "mean_auroc": 0.7710340284261852
+    },
+    {
+      "model": "routine",
+      "mean_auroc": 0.7046141456582632
+    },
+    {
+      "model": "routine_plus_labs",
+      "mean_auroc": 0.6873235553480651
+    }
+  ],
+  "uncertainty_note": "Paired percentiles summarize the distribution of repeated-fold differences. Because repeated cross-validation folds are dependent, they are not formal confidence intervals.",
+  "clinical_interpretation_caution": "Symptoms, laboratory measurements, and ultrasound findings may have been collected during diagnostic workup. Their predictive contribution should not be interpreted as prospective screening utility without known measurement timing and external validation.",
+  "software": {
+    "python": "3.12.14",
+    "pandas": "2.2.3",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.9.1"
+  }
+}

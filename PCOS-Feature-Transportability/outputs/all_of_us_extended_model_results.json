@@ -1,0 +1,1505 @@
+{
+  "design": {
+    "cohort": "same deterministic age/index-year matched cohort as the original All of Us experiment",
+    "development_test_split": "single stratified 80/20 split reused for every stage and time window",
+    "stages": [
+      "routine",
+      "routine plus symptoms",
+      "routine plus symptoms and hormone-test availability",
+      "routine plus symptoms, hormone-test availability, and hormone values"
+    ],
+    "primary_window": "730 days through 1 day before index diagnosis",
+    "sensitivity_window": "730 through 90 days before index diagnosis",
+    "hormone_units": "numeric values retained only for the most common unit learned in development data; availability indicators retained separately",
+    "uncertainty": "1000 stratified paired bootstrap replicates on the locked test set",
+    "classification_threshold": "selected by maximum Youden index from out-of-fold development predictions, then locked for test evaluation",
+    "strict_label_sensitivity": "cases require PCOS codes on at least two distinct dates; controls remain free of recorded PCOS",
+    "interpretation_warning": "symptom and hormone availability may encode diagnostic workup rather than underlying biology",
+    "participant_level_data_saved": false
+  },
+  "cohort_counts": {
+    "controls": 20315,
+    "cases": 5079
+  },
+  "random_seed": 42,
+  "windows": {
+    "all_preindex": {
+      "gap_days_before_diagnosis": 1,
+      "feature_availability": {
+        "overall": {
+          "age_at_index": {
+            "available_or_recorded_n": 25394,
+            "available_or_recorded_percent": 100.0
+          },
+          "bmi": {
+            "available_or_recorded_n": 13893,
+            "available_or_recorded_percent": 54.70977396235331
+          },
+          "systolic_bp": {
+            "available_or_recorded_n": 15462,
+            "available_or_recorded_percent": 60.88839883437032
+          },
+          "diastolic_bp": {
+            "available_or_recorded_n": 15433,
+            "available_or_recorded_percent": 60.77419862959754
+          },
+          "hirsutism": {
+            "available_or_recorded_n": 426,
+            "available_or_recorded_percent": 1.6775616287311963
+          },
+          "irregular_menstruation": {
+            "available_or_recorded_n": 1086,
+            "available_or_recorded_percent": 4.2766007718358665
+          },
+          "amenorrhea": {
+            "available_or_recorded_n": 664,
+            "available_or_recorded_percent": 2.614790895487123
+          },
+          "oligomenorrhea": {
+            "available_or_recorded_n": 219,
+            "available_or_recorded_percent": 0.862408442939277
+          },
+          "acanthosis_nigricans": {
+            "available_or_recorded_n": 77,
+            "available_or_recorded_percent": 0.3032212333622116
+          },
+          "testosterone_value": {
+            "available_or_recorded_n": 1034,
+            "available_or_recorded_percent": 4.071827990863984
+          },
+          "fsh_value": {
+            "available_or_recorded_n": 1103,
+            "available_or_recorded_percent": 4.34354571946129
+          },
+          "lh_value": {
+            "available_or_recorded_n": 796,
+            "available_or_recorded_percent": 3.134598724108057
+          },
+          "prolactin_value": {
+            "available_or_recorded_n": 1227,
+            "available_or_recorded_percent": 4.831850043317319
+          },
+          "dheas_value": {
+            "available_or_recorded_n": 544,
+            "available_or_recorded_percent": 2.1422383240135465
+          },
+          "shbg_value": {
+            "available_or_recorded_n": 349,
+            "available_or_recorded_percent": 1.3743403953689848
+          },
+          "amh_value": {
+            "available_or_recorded_n": 219,
+            "available_or_recorded_percent": 0.862408442939277
+          }
+        },
+        "controls": {
+          "age_at_index": {
+            "available_or_recorded_n": 20315,
+            "available_or_recorded_percent": 100.0
+          },
+          "bmi": {
+            "available_or_recorded_n": 10187,
+            "available_or_recorded_percent": 50.145212896874234
+          },
+          "systolic_bp": {
+            "available_or_recorded_n": 11359,
+            "available_or_recorded_percent": 55.914349003199604
+          },
+          "diastolic_bp": {
+            "available_or_recorded_n": 11333,
+            "available_or_recorded_percent": 55.786364755107066
+          },
+          "hirsutism": {
+            "available_or_recorded_n": 65,
+            "available_or_recorded_percent": 0.31996062023135613
+          },
+          "irregular_menstruation": {
+            "available_or_recorded_n": 429,
+            "available_or_recorded_percent": 2.1117400935269504
+          },
+          "amenorrhea": {
+            "available_or_recorded_n": 253,
+            "available_or_recorded_percent": 1.2453851833620477
+          },
+          "oligomenorrhea": {
+            "available_or_recorded_n": 27,
+            "available_or_recorded_percent": 0.13290671917302485
+          },
+          "acanthosis_nigricans": {
+            "available_or_recorded_n": 26,
+            "available_or_recorded_percent": 0.12798424809254247
+          },
+          "testosterone_value": {
+            "available_or_recorded_n": 213,
+            "available_or_recorded_percent": 1.0484863401427518
+          },
+          "fsh_value": {
+            "available_or_recorded_n": 336,
+            "available_or_recorded_percent": 1.6539502830420871
+          },
+          "lh_value": {
+            "available_or_recorded_n": 215,
+            "available_or_recorded_percent": 1.0583312823037165
+          },
+          "prolactin_value": {
+            "available_or_recorded_n": 385,
+            "available_or_recorded_percent": 1.8951513659857249
+          },
+          "dheas_value": {
+            "available_or_recorded_n": 97,
+            "available_or_recorded_percent": 0.47747969480679303
+          },
+          "shbg_value": {
+            "available_or_recorded_n": 62,
+            "available_or_recorded_percent": 0.3051932069899089
+          },
+          "amh_value": {
+            "available_or_recorded_n": 84,
+            "available_or_recorded_percent": 0.4134875707605218
+          }
+        },
+        "cases": {
+          "age_at_index": {
+            "available_or_recorded_n": 5079,
+            "available_or_recorded_percent": 100.0
+          },
+          "bmi": {
+            "available_or_recorded_n": 3706,
+            "available_or_recorded_percent": 72.9671195117149
+          },
+          "systolic_bp": {
+            "available_or_recorded_n": 4103,
+            "available_or_recorded_percent": 80.78361882260288
+          },
+          "diastolic_bp": {
+            "available_or_recorded_n": 4100,
+            "available_or_recorded_percent": 80.72455207718055
+          },
+          "hirsutism": {
+            "available_or_recorded_n": 361,
+            "available_or_recorded_percent": 7.107698365820044
+          },
+          "irregular_menstruation": {
+            "available_or_recorded_n": 657,
+            "available_or_recorded_percent": 12.935617247489663
+          },
+          "amenorrhea": {
+            "available_or_recorded_n": 411,
+            "available_or_recorded_percent": 8.09214412285883
+          },
+          "oligomenorrhea": {
+            "available_or_recorded_n": 192,
+            "available_or_recorded_percent": 3.780271707028943
+          },
+          "acanthosis_nigricans": {
+            "available_or_recorded_n": 51,
+            "available_or_recorded_percent": 1.004134672179563
+          },
+          "testosterone_value": {
+            "available_or_recorded_n": 821,
+            "available_or_recorded_percent": 16.164599330576884
+          },
+          "fsh_value": {
+            "available_or_recorded_n": 767,
+            "available_or_recorded_percent": 15.101397912974996
+          },
+          "lh_value": {
+            "available_or_recorded_n": 581,
+            "available_or_recorded_percent": 11.439259696790707
+          },
+          "prolactin_value": {
+            "available_or_recorded_n": 842,
+            "available_or_recorded_percent": 16.578066548533176
+          },
+          "dheas_value": {
+            "available_or_recorded_n": 447,
+            "available_or_recorded_percent": 8.800945067926758
+          },
+          "shbg_value": {
+            "available_or_recorded_n": 287,
+            "available_or_recorded_percent": 5.650718645402638
+          },
+          "amh_value": {
+            "available_or_recorded_n": 135,
+            "available_or_recorded_percent": 2.658003544004725
+          }
+        }
+      },
+      "selected_hormone_units_from_development_set": {
+        "testosterone": {
+          "unit_concept_id": 8817,
+          "unit_name": "nanogram per deciliter",
+          "development_numeric_n": 471,
+          "test_numeric_n": 119
+        },
+        "fsh": {
+          "unit_concept_id": 0,
+          "unit_name": "No matching concept",
+          "development_numeric_n": 335,
+          "test_numeric_n": 96
+        },
+        "lh": {
+          "unit_concept_id": 0,
+          "unit_name": "No matching concept",
+          "development_numeric_n": 235,
+          "test_numeric_n": 72
+        },
+        "prolactin": {
+          "unit_concept_id": 8842,
+          "unit_name": "nanogram per milliliter",
+          "development_numeric_n": 917,
+          "test_numeric_n": 251
+        },
+        "dheas": {
+          "unit_concept_id": 8837,
+          "unit_name": "microgram per deciliter",
+          "development_numeric_n": 361,
+          "test_numeric_n": 72
+        },
+        "shbg": {
+          "unit_concept_id": 8736,
+          "unit_name": "nanomole per liter",
+          "development_numeric_n": 263,
+          "test_numeric_n": 53
+        },
+        "amh": {
+          "unit_concept_id": 8842,
+          "unit_name": "nanogram per milliliter",
+          "development_numeric_n": 161,
+          "test_numeric_n": 42
+        }
+      },
+      "models": {
+        "routine": {
+          "features": [
+            "age_at_index",
+            "bmi",
+            "systolic_bp",
+            "diastolic_bp"
+          ],
+          "development_patients": 20315,
+          "untouched_test_patients": 5079,
+          "development_cv_auroc_mean": 0.712124823167559,
+          "development_cv_auroc_sd": 0.006994654715559894,
+          "test_auroc": 0.7161835684426968,
+          "test_pr_auc": 0.39412005096570313,
+          "test_brier_score": 0.143730078890033,
+          "calibration": {
+            "intercept": 0.04331473527948762,
+            "slope": 1.0296573973390561
+          },
+          "test_at_threshold_0_5": {
+            "threshold": 0.5,
+            "accuracy": 0.8035046268950581,
+            "balanced_accuracy": 0.5365380832595286,
+            "sensitivity": 0.09153543307086615,
+            "specificity": 0.981540733448191,
+            "confusion_matrix": {
+              "tn": 3988,
+              "fp": 75,
+              "fn": 923,
+              "tp": 93
+            }
+          },
+          "test_at_development_selected_threshold": {
+            "threshold": 0.2015631562082007,
+            "accuracy": 0.6682417798779288,
+            "balanced_accuracy": 0.66679001106587,
+            "sensitivity": 0.6643700787401575,
+            "specificity": 0.6692099433915826,
+            "confusion_matrix": {
+              "tn": 2719,
+              "fp": 1344,
+              "fn": 341,
+              "tp": 675
+            }
+          },
+          "bootstrap_95_ci": {
+            "auroc": {
+              "lower_95": 0.6988954418208494,
+              "upper_95": 0.7336982056478574
+            },
+            "pr_auc": {
+              "lower_95": 0.37117179263615174,
+              "upper_95": 0.42070811682641523
+            },
+            "brier": {
+              "lower_95": 0.14086223623125874,
+              "upper_95": 0.14662021626939645
+            }
+          },
+          "test_auroc_change_from_routine": 0.0
+        },
+        "routine_plus_symptoms": {
+          "features": [
+            "age_at_index",
+            "bmi",
+            "systolic_bp",
+            "diastolic_bp",
+            "hirsutism",
+            "irregular_menstruation",
+            "amenorrhea",
+            "oligomenorrhea",
+            "acanthosis_nigricans"
+          ],
+          "development_patients": 20315,
+          "untouched_test_patients": 5079,
+          "development_cv_auroc_mean": 0.7502892129353859,
+          "development_cv_auroc_sd": 0.012739712460411638,
+          "test_auroc": 0.7528418065081268,
+          "test_pr_auc": 0.5226412580435499,
+          "test_brier_score": 0.12973739532776607,
+          "calibration": {
+            "intercept": 0.07741958266183428,
+            "slope": 1.056148765485809
+          },
+          "test_at_threshold_0_5": {
+            "threshold": 0.5,
+            "accuracy": 0.8269344359125812,
+            "balanced_accuracy": 0.6028514237375509,
+            "sensitivity": 0.22933070866141733,
+            "specificity": 0.9763721388136845,
+            "confusion_matrix": {
+              "tn": 3967,
+              "fp": 96,
+              "fn": 783,
+              "tp": 233
+            }
+          },
+          "test_at_development_selected_threshold": {
+            "threshold": 0.19867367530720362,
+            "accuracy": 0.7389249852333136,
+            "balanced_accuracy": 0.7002663270032422,
+            "sensitivity": 0.6358267716535433,
+            "specificity": 0.7647058823529411,
+            "confusion_matrix": {
+              "tn": 3107,
+              "fp": 956,
+              "fn": 370,
+              "tp": 646
+            }
+          },
+          "bootstrap_95_ci": {
+            "auroc": {
+              "lower_95": 0.7341809203131389,
+              "upper_95": 0.7710133707347465
+            },
+            "pr_auc": {
+              "lower_95": 0.49345994213318434,
+              "upper_95": 0.5507354615936868
+            },
+            "brier": {
+              "lower_95": 0.12594404729442432,
+              "upper_95": 0.13365915583999569
+            }
+          },
+          "test_auroc_change_from_routine": 0.036658238065430004
+        },
+        "routine_plus_symptoms_and_hormone_availability": {
+          "features": [
+            "age_at_index",
+            "bmi",
+            "systolic_bp",
+            "diastolic_bp",
+            "hirsutism",
+            "irregular_menstruation",
+            "amenorrhea",
+            "oligomenorrhea",
+            "acanthosis_nigricans",
+            "testosterone_available",
+            "fsh_available",
+            "lh_available",
+            "prolactin_available",
+            "dheas_available",
+            "shbg_available",
+            "amh_available"
+          ],
+          "development_patients": 20315,
+          "untouched_test_patients": 5079,
+          "development_cv_auroc_mean": 0.7677037515405045,
+          "development_cv_auroc_sd": 0.013751456725742194,
+          "test_auroc": 0.7629033180168255,
+          "test_pr_auc": 0.5608737376777468,
+          "test_brier_score": 0.12397291136514786,
+          "calibration": {
+            "intercept": 0.02809593350822145,
+            "slope": 1.022820770764367
+          },
+          "test_at_threshold_0_5": {
+            "threshold": 0.5,
+            "accuracy": 0.8383540066942311,
+            "balanced_accuracy": 0.6306566024096852,
+            "sensitivity": 0.2844488188976378,
+            "specificity": 0.9768643859217327,
+            "confusion_matrix": {
+              "tn": 3969,
+              "fp": 94,
+              "fn": 727,
+              "tp": 289
+            }
+          },
+          "test_at_development_selected_threshold": {
+            "threshold": 0.18387144530058824,
+            "accuracy": 0.7369560937192361,
+            "balanced_accuracy": 0.7137982775227181,
+            "sensitivity": 0.6751968503937008,
+            "specificity": 0.7523997046517352,
+            "confusion_matrix": {
+              "tn": 3057,
+              "fp": 1006,
+              "fn": 330,
+              "tp": 686
+            }
+          },
+          "bootstrap_95_ci": {
+            "auroc": {
+              "lower_95": 0.743444934578615,
+              "upper_95": 0.7806819233392959
+            },
+            "pr_auc": {
+              "lower_95": 0.5330413606554671,
+              "upper_95": 0.590403139845651
+            },
+            "brier": {
+              "lower_95": 0.11963028859363783,
+              "upper_95": 0.12826547700690677
+            }
+          },
+          "test_auroc_change_from_routine": 0.04671974957412872
+        },
+        "routine_plus_symptoms_and_hormone_values": {
+          "features": [
+            "age_at_index",
+            "bmi",
+            "systolic_bp",
+            "diastolic_bp",
+            "hirsutism",
+            "irregular_menstruation",
+            "amenorrhea",
+            "oligomenorrhea",
+            "acanthosis_nigricans",
+            "testosterone_available",
+            "fsh_available",
+            "lh_available",
+            "prolactin_available",
+            "dheas_available",
+            "shbg_available",
+            "amh_available",
+            "testosterone_value",
+            "fsh_value",
+            "lh_value",
+            "prolactin_value",
+            "dheas_value",
+            "shbg_value",
+            "amh_value"
+          ],
+          "development_patients": 20315,
+          "untouched_test_patients": 5079,
+          "development_cv_auroc_mean": 0.7672822373306465,
+          "development_cv_auroc_sd": 0.014399359120318348,
+          "test_auroc": 0.7626627661574299,
+          "test_pr_auc": 0.5632179833582646,
+          "test_brier_score": 0.12388514815738284,
+          "calibration": {
+            "intercept": 0.0008636403089422955,
+            "slope": 1.003303324197769
+          },
+          "test_at_threshold_0_5": {
+            "threshold": 0.5,
+            "accuracy": 0.8383540066942311,
+            "balanced_accuracy": 0.6332400518603646,
+            "sensitivity": 0.29133858267716534,
+            "specificity": 0.9751415210435639,
+            "confusion_matrix": {
+              "tn": 3962,
+              "fp": 101,
+              "fn": 720,
+              "tp": 296
+            }
+          },
+          "test_at_development_selected_threshold": {
+            "threshold": 0.18301831413450448,
+            "accuracy": 0.7379405394762748,
+            "balanced_accuracy": 0.7140445222005384,
+            "sensitivity": 0.6742125984251969,
+            "specificity": 0.7538764459758799,
+            "confusion_matrix": {
+              "tn": 3063,
+              "fp": 1000,
+              "fn": 331,
+              "tp": 685
+            }
+          },
+          "bootstrap_95_ci": {
+            "auroc": {
+              "lower_95": 0.7436876454696794,
+              "upper_95": 0.7808814475407996
+            },
+            "pr_auc": {
+              "lower_95": 0.53549256124981,
+              "upper_95": 0.5923611505488782
+            },
+            "brier": {
+              "lower_95": 0.11960302505018125,
+              "upper_95": 0.12825306613877696
+            }
+          },
+          "test_auroc_change_from_routine": 0.04647919771473308
+        }
+      },
+      "paired_stage_comparisons": {
+        "routine_plus_symptoms_minus_routine": {
+          "auroc": {
+            "lower_95": 0.028325880788021663,
+            "upper_95": 0.045671616915471176
+          },
+          "pr_auc": {
+            "lower_95": 0.10813792455855228,
+            "upper_95": 0.14946718603161796
+          }
+        },
+        "routine_plus_symptoms_and_hormone_availability_minus_routine_plus_symptoms": {
+          "auroc": {
+            "lower_95": 0.0046975017974772324,
+            "upper_95": 0.015578812468386619
+          },
+          "pr_auc": {
+            "lower_95": 0.02453993639972154,
+            "upper_95": 0.05141996869857773
+          }
+        },
+        "routine_plus_symptoms_and_hormone_values_minus_routine_plus_symptoms_and_hormone_availability": {
+          "auroc": {
+            "lower_95": -0.0024933878519613983,
+            "upper_95": 0.0017999177811671846
+          },
+          "pr_auc": {
+            "lower_95": -0.0016384281170099852,
+            "upper_95": 0.0064488638514701765
+          }
+        }
+      }
+    },
+    "ninety_day_gap": {
+      "gap_days_before_diagnosis": 90,
+      "feature_availability": {
+        "overall": {
+          "age_at_index": {
+            "available_or_recorded_n": 25394,
+            "available_or_recorded_percent": 100.0
+          },
+          "bmi": {
+            "available_or_recorded_n": 12978,
+            "available_or_recorded_percent": 51.10656060486729
+          },
+          "systolic_bp": {
+            "available_or_recorded_n": 14552,
+            "available_or_recorded_percent": 57.30487516736237
+          },
+          "diastolic_bp": {
+            "available_or_recorded_n": 14524,
+            "available_or_recorded_percent": 57.1946129006852
+          },
+          "hirsutism": {
+            "available_or_recorded_n": 301,
+            "available_or_recorded_percent": 1.1853193667795543
+          },
+          "irregular_menstruation": {
+            "available_or_recorded_n": 846,
+            "available_or_recorded_percent": 3.331495628888714
+          },
+          "amenorrhea": {
+            "available_or_recorded_n": 516,
+            "available_or_recorded_percent": 2.0319760573363785
+          },
+          "oligomenorrhea": {
+            "available_or_recorded_n": 145,
+            "available_or_recorded_percent": 0.5710010238639048
+          },
+          "acanthosis_nigricans": {
+            "available_or_recorded_n": 66,
+            "available_or_recorded_percent": 0.25990391431046705
+          },
+          "testosterone_value": {
+            "available_or_recorded_n": 656,
+            "available_or_recorded_percent": 2.583287390722218
+          },
+          "fsh_value": {
+            "available_or_recorded_n": 740,
+            "available_or_recorded_percent": 2.9140741907537215
+          },
+          "lh_value": {
+            "available_or_recorded_n": 535,
+            "available_or_recorded_percent": 2.1067968811530284
+          },
+          "prolactin_value": {
+            "available_or_recorded_n": 862,
+            "available_or_recorded_percent": 3.394502638418524
+          },
+          "dheas_value": {
+            "available_or_recorded_n": 327,
+            "available_or_recorded_percent": 1.2877057572654957
+          },
+          "shbg_value": {
+            "available_or_recorded_n": 231,
+            "available_or_recorded_percent": 0.9096637000866347
+          },
+          "amh_value": {
+            "available_or_recorded_n": 148,
+            "available_or_recorded_percent": 0.5828148381507443
+          }
+        },
+        "controls": {
+          "age_at_index": {
+            "available_or_recorded_n": 20315,
+            "available_or_recorded_percent": 100.0
+          },
+          "bmi": {
+            "available_or_recorded_n": 9651,
+            "available_or_recorded_percent": 47.50676839773566
+          },
+          "systolic_bp": {
+            "available_or_recorded_n": 10835,
+            "available_or_recorded_percent": 53.33497415702683
+          },
+          "diastolic_bp": {
+            "available_or_recorded_n": 10810,
+            "available_or_recorded_percent": 53.211912380014766
+          },
+          "hirsutism": {
+            "available_or_recorded_n": 56,
+            "available_or_recorded_percent": 0.2756583805070145
+          },
+          "irregular_menstruation": {
+            "available_or_recorded_n": 387,
+            "available_or_recorded_percent": 1.9049963081466896
+          },
+          "amenorrhea": {
+            "available_or_recorded_n": 225,
+            "available_or_recorded_percent": 1.1075559931085406
+          },
+          "oligomenorrhea": {
+            "available_or_recorded_n": 22,
+            "available_or_recorded_percent": 0.10829436377061284
+          },
+          "acanthosis_nigricans": {
+            "available_or_recorded_n": 26,
+            "available_or_recorded_percent": 0.12798424809254247
+          },
+          "testosterone_value": {
+            "available_or_recorded_n": 175,
+            "available_or_recorded_percent": 0.8614324390844204
+          },
+          "fsh_value": {
+            "available_or_recorded_n": 288,
+            "available_or_recorded_percent": 1.417671671178932
+          },
+          "lh_value": {
+            "available_or_recorded_n": 189,
+            "available_or_recorded_percent": 0.930347034211174
+          },
+          "prolactin_value": {
+            "available_or_recorded_n": 343,
+            "available_or_recorded_percent": 1.688407580605464
+          },
+          "dheas_value": {
+            "available_or_recorded_n": 78,
+            "available_or_recorded_percent": 0.3839527442776274
+          },
+          "shbg_value": {
+            "available_or_recorded_n": 48,
+            "available_or_recorded_percent": 0.2362786118631553
+          },
+          "amh_value": {
+            "available_or_recorded_n": 78,
+            "available_or_recorded_percent": 0.3839527442776274
+          }
+        },
+        "cases": {
+          "age_at_index": {
+            "available_or_recorded_n": 5079,
+            "available_or_recorded_percent": 100.0
+          },
+          "bmi": {
+            "available_or_recorded_n": 3327,
+            "available_or_recorded_percent": 65.5050206733609
+          },
+          "systolic_bp": {
+            "available_or_recorded_n": 3717,
+            "available_or_recorded_percent": 73.18369757826343
+          },
+          "diastolic_bp": {
+            "available_or_recorded_n": 3714,
+            "available_or_recorded_percent": 73.1246308328411
+          },
+          "hirsutism": {
+            "available_or_recorded_n": 245,
+            "available_or_recorded_percent": 4.823784209490057
+          },
+          "irregular_menstruation": {
+            "available_or_recorded_n": 459,
+            "available_or_recorded_percent": 9.037212049616066
+          },
+          "amenorrhea": {
+            "available_or_recorded_n": 291,
+            "available_or_recorded_percent": 5.729474305965741
+          },
+          "oligomenorrhea": {
+            "available_or_recorded_n": 123,
+            "available_or_recorded_percent": 2.4217365623154166
+          },
+          "acanthosis_nigricans": {
+            "available_or_recorded_n": 40,
+            "available_or_recorded_percent": 0.7875566056310297
+          },
+          "testosterone_value": {
+            "available_or_recorded_n": 481,
+            "available_or_recorded_percent": 9.470368182713132
+          },
+          "fsh_value": {
+            "available_or_recorded_n": 452,
+            "available_or_recorded_percent": 8.899389643630636
+          },
+          "lh_value": {
+            "available_or_recorded_n": 346,
+            "available_or_recorded_percent": 6.812364638708408
+          },
+          "prolactin_value": {
+            "available_or_recorded_n": 519,
+            "available_or_recorded_percent": 10.21854695806261
+          },
+          "dheas_value": {
+            "available_or_recorded_n": 249,
+            "available_or_recorded_percent": 4.90253987005316
+          },
+          "shbg_value": {
+            "available_or_recorded_n": 183,
+            "available_or_recorded_percent": 3.603071470761961
+          },
+          "amh_value": {
+            "available_or_recorded_n": 70,
+            "available_or_recorded_percent": 1.378224059854302
+          }
+        }
+      },
+      "selected_hormone_units_from_development_set": {
+        "testosterone": {
+          "unit_concept_id": 8817,
+          "unit_name": "nanogram per deciliter",
+          "development_numeric_n": 312,
+          "test_numeric_n": 80
+        },
+        "fsh": {
+          "unit_concept_id": 0,
+          "unit_name": "No matching concept",
+          "development_numeric_n": 217,
+          "test_numeric_n": 61
+        },
+        "lh": {
+          "unit_concept_id": 0,
+          "unit_name": "No matching concept",
+          "development_numeric_n": 147,
+          "test_numeric_n": 45
+        },
+        "prolactin": {
+          "unit_concept_id": 8842,
+          "unit_name": "nanogram per milliliter",
+          "development_numeric_n": 646,
+          "test_numeric_n": 171
+        },
+        "dheas": {
+          "unit_concept_id": 8837,
+          "unit_name": "microgram per deciliter",
+          "development_numeric_n": 215,
+          "test_numeric_n": 38
+        },
+        "shbg": {
+          "unit_concept_id": 8736,
+          "unit_name": "nanomole per liter",
+          "development_numeric_n": 179,
+          "test_numeric_n": 30
+        },
+        "amh": {
+          "unit_concept_id": 8842,
+          "unit_name": "nanogram per milliliter",
+          "development_numeric_n": 115,
+          "test_numeric_n": 24
+        }
+      },
+      "models": {
+        "routine": {
+          "features": [
+            "age_at_index",
+            "bmi",
+            "systolic_bp",
+            "diastolic_bp"
+          ],
+          "development_patients": 20315,
+          "untouched_test_patients": 5079,
+          "development_cv_auroc_mean": 0.6763668936534024,
+          "development_cv_auroc_sd": 0.010063471396290307,
+          "test_auroc": 0.6770613089897113,
+          "test_pr_auc": 0.366204257264798,
+          "test_brier_score": 0.14763184099232915,
+          "calibration": {
+            "intercept": 0.0018538118432889624,
+            "slope": 1.0024363229990054
+          },
+          "test_at_threshold_0_5": {
+            "threshold": 0.5,
+            "accuracy": 0.7999606221697184,
+            "balanced_accuracy": 0.5262035587140336,
+            "sensitivity": 0.06988188976377953,
+            "specificity": 0.9825252276642875,
+            "confusion_matrix": {
+              "tn": 3992,
+              "fp": 71,
+              "fn": 945,
+              "tp": 71
+            }
+          },
+          "test_at_development_selected_threshold": {
+            "threshold": 0.21851686031365103,
+            "accuracy": 0.7113605040362276,
+            "balanced_accuracy": 0.6479765785337626,
+            "sensitivity": 0.5423228346456693,
+            "specificity": 0.7536303224218558,
+            "confusion_matrix": {
+              "tn": 3062,
+              "fp": 1001,
+              "fn": 465,
+              "tp": 551
+            }
+          },
+          "bootstrap_95_ci": {
+            "auroc": {
+              "lower_95": 0.6575514963876038,
+              "upper_95": 0.6963501281974259
+            },
+            "pr_auc": {
+              "lower_95": 0.34256407886975493,
+              "upper_95": 0.3938620391134561
+            },
+            "brier": {
+              "lower_95": 0.14471345266118982,
+              "upper_95": 0.15044428288335754
+            }
+          },
+          "test_auroc_change_from_routine": 0.0
+        },
+        "routine_plus_symptoms": {
+          "features": [
+            "age_at_index",
+            "bmi",
+            "systolic_bp",
+            "diastolic_bp",
+            "hirsutism",
+            "irregular_menstruation",
+            "amenorrhea",
+            "oligomenorrhea",
+            "acanthosis_nigricans"
+          ],
+          "development_patients": 20315,
+          "untouched_test_patients": 5079,
+          "development_cv_auroc_mean": 0.7049967585355148,
+          "development_cv_auroc_sd": 0.015491134346320263,
+          "test_auroc": 0.7011387817077873,
+          "test_pr_auc": 0.4420720892533516,
+          "test_brier_score": 0.14001857920247623,
+          "calibration": {
+            "intercept": 0.057722235729898236,
+            "slope": 1.034759149018893
+          },
+          "test_at_threshold_0_5": {
+            "threshold": 0.5,
+            "accuracy": 0.8159086434337468,
+            "balanced_accuracy": 0.5690182770963622,
+            "sensitivity": 0.15748031496062992,
+            "specificity": 0.9805562392320946,
+            "confusion_matrix": {
+              "tn": 3984,
+              "fp": 79,
+              "fn": 856,
+              "tp": 160
+            }
+          },
+          "test_at_development_selected_threshold": {
+            "threshold": 0.20161821065516342,
+            "accuracy": 0.723173853120693,
+            "balanced_accuracy": 0.6653250187499636,
+            "sensitivity": 0.5688976377952756,
+            "specificity": 0.7617523997046517,
+            "confusion_matrix": {
+              "tn": 3095,
+              "fp": 968,
+              "fn": 438,
+              "tp": 578
+            }
+          },
+          "bootstrap_95_ci": {
+            "auroc": {
+              "lower_95": 0.681809697922097,
+              "upper_95": 0.7199772959500078
+            },
+            "pr_auc": {
+              "lower_95": 0.4149896353377767,
+              "upper_95": 0.4717664669554475
+            },
+            "brier": {
+              "lower_95": 0.13663385982940213,
+              "upper_95": 0.14333056512589729
+            }
+          },
+          "test_auroc_change_from_routine": 0.02407747271807603
+        },
+        "routine_plus_symptoms_and_hormone_availability": {
+          "features": [
+            "age_at_index",
+            "bmi",
+            "systolic_bp",
+            "diastolic_bp",
+            "hirsutism",
+            "irregular_menstruation",
+            "amenorrhea",
+            "oligomenorrhea",
+            "acanthosis_nigricans",
+            "testosterone_available",
+            "fsh_available",
+            "lh_available",
+            "prolactin_available",
+            "dheas_available",
+            "shbg_available",
+            "amh_available"
+          ],
+          "development_patients": 20315,
+          "untouched_test_patients": 5079,
+          "development_cv_auroc_mean": 0.7177782119369013,
+          "development_cv_auroc_sd": 0.015734846766852828,
+          "test_auroc": 0.7035541113292416,
+          "test_pr_auc": 0.46283057893957336,
+          "test_brier_score": 0.13741927522898356,
+          "calibration": {
+            "intercept": -0.007452113665971369,
+            "slope": 0.9873333062012334
+          },
+          "test_at_threshold_0_5": {
+            "threshold": 0.5,
+            "accuracy": 0.822209096278795,
+            "balanced_accuracy": 0.585504437006905,
+            "sensitivity": 0.19094488188976377,
+            "specificity": 0.9800639921240463,
+            "confusion_matrix": {
+              "tn": 3982,
+              "fp": 81,
+              "fn": 822,
+              "tp": 194
+            }
+          },
+          "test_at_development_selected_threshold": {
+            "threshold": 0.18845962099622518,
+            "accuracy": 0.7129356172474897,
+            "balanced_accuracy": 0.6666761546973745,
+            "sensitivity": 0.5895669291338582,
+            "specificity": 0.7437853802608909,
+            "confusion_matrix": {
+              "tn": 3022,
+              "fp": 1041,
+              "fn": 417,
+              "tp": 599
+            }
+          },
+          "bootstrap_95_ci": {
+            "auroc": {
+              "lower_95": 0.6838090551181103,
+              "upper_95": 0.7227971760229148
+            },
+            "pr_auc": {
+              "lower_95": 0.43468715909282735,
+              "upper_95": 0.4940947337246875
+            },
+            "brier": {
+              "lower_95": 0.1335752414176821,
+              "upper_95": 0.14097631475937414
+            }
+          },
+          "test_auroc_change_from_routine": 0.02649280233953033
+        },
+        "routine_plus_symptoms_and_hormone_values": {
+          "features": [
+            "age_at_index",
+            "bmi",
+            "systolic_bp",
+            "diastolic_bp",
+            "hirsutism",
+            "irregular_menstruation",
+            "amenorrhea",
+            "oligomenorrhea",
+            "acanthosis_nigricans",
+            "testosterone_available",
+            "fsh_available",
+            "lh_available",
+            "prolactin_available",
+            "dheas_available",
+            "shbg_available",
+            "amh_available",
+            "testosterone_value",
+            "fsh_value",
+            "lh_value",
+            "prolactin_value",
+            "dheas_value",
+            "shbg_value",
+            "amh_value"
+          ],
+          "development_patients": 20315,
+          "untouched_test_patients": 5079,
+          "development_cv_auroc_mean": 0.7175363199831121,
+          "development_cv_auroc_sd": 0.016248823447571094,
+          "test_auroc": 0.7038641882476971,
+          "test_pr_auc": 0.4660303313800215,
+          "test_brier_score": 0.13712127064058624,
+          "calibration": {
+            "intercept": -0.02984408911114223,
+            "slope": 0.9729472609194706
+          },
+          "test_at_threshold_0_5": {
+            "threshold": 0.5,
+            "accuracy": 0.8226028745816105,
+            "balanced_accuracy": 0.586119624768169,
+            "sensitivity": 0.1919291338582677,
+            "specificity": 0.9803101156780704,
+            "confusion_matrix": {
+              "tn": 3983,
+              "fp": 80,
+              "fn": 821,
+              "tp": 195
+            }
+          },
+          "test_at_development_selected_threshold": {
+            "threshold": 0.18889190190030808,
+            "accuracy": 0.7147076196101595,
+            "balanced_accuracy": 0.6674146464832432,
+            "sensitivity": 0.5885826771653543,
+            "specificity": 0.7462466158011322,
+            "confusion_matrix": {
+              "tn": 3032,
+              "fp": 1031,
+              "fn": 418,
+              "tp": 598
+            }
+          },
+          "bootstrap_95_ci": {
+            "auroc": {
+              "lower_95": 0.6839847633531716,
+              "upper_95": 0.7232418063385536
+            },
+            "pr_auc": {
+              "lower_95": 0.4373656606825923,
+              "upper_95": 0.4973307273946149
+            },
+            "brier": {
+              "lower_95": 0.13321495739637598,
+              "upper_95": 0.14068707334524003
+            }
+          },
+          "test_auroc_change_from_routine": 0.026802879257985857
+        }
+      },
+      "paired_stage_comparisons": {
+        "routine_plus_symptoms_minus_routine": {
+          "auroc": {
+            "lower_95": 0.01665094277918063,
+            "upper_95": 0.032249449976841045
+          },
+          "pr_auc": {
+            "lower_95": 0.05740332773310619,
+            "upper_95": 0.09331665455104612
+          }
+        },
+        "routine_plus_symptoms_and_hormone_availability_minus_routine_plus_symptoms": {
+          "auroc": {
+            "lower_95": -0.002352711646876551,
+            "upper_95": 0.007023844793905315
+          },
+          "pr_auc": {
+            "lower_95": 0.009249499854382188,
+            "upper_95": 0.03135893774563806
+          }
+        },
+        "routine_plus_symptoms_and_hormone_values_minus_routine_plus_symptoms_and_hormone_availability": {
+          "auroc": {
+            "lower_95": -0.0016286275365745896,
+            "upper_95": 0.0017277219423992018
+          },
+          "pr_auc": {
+            "lower_95": -0.001498816807273212,
+            "upper_95": 0.00834778022259486
+          }
+        }
+      }
+    }
+  },
+  "strict_two_code_sensitivity_at_ninety_days": {
+    "development_counts": {
+      "cases": 2892,
+      "controls": 16252
+    },
+    "test_counts": {
+      "cases": 718,
+      "controls": 4063
+    },
+    "selected_hormone_units_from_development_set": {
+      "testosterone": {
+        "unit_concept_id": 8817,
+        "unit_name": "nanogram per deciliter",
+        "development_numeric_n": 249,
+        "test_numeric_n": 67
+      },
+      "fsh": {
+        "unit_concept_id": 0,
+        "unit_name": "No matching concept",
+        "development_numeric_n": 180,
+        "test_numeric_n": 54
+      },
+      "lh": {
+        "unit_concept_id": 0,
+        "unit_name": "No matching concept",
+        "development_numeric_n": 122,
+        "test_numeric_n": 40
+      },
+      "prolactin": {
+        "unit_concept_id": 8842,
+        "unit_name": "nanogram per milliliter",
+        "development_numeric_n": 546,
+        "test_numeric_n": 155
+      },
+      "dheas": {
+        "unit_concept_id": 8837,
+        "unit_name": "microgram per deciliter",
+        "development_numeric_n": 173,
+        "test_numeric_n": 34
+      },
+      "shbg": {
+        "unit_concept_id": 8736,
+        "unit_name": "nanomole per liter",
+        "development_numeric_n": 148,
+        "test_numeric_n": 26
+      },
+      "amh": {
+        "unit_concept_id": 8842,
+        "unit_name": "nanogram per milliliter",
+        "development_numeric_n": 99,
+        "test_numeric_n": 21
+      }
+    },
+    "models": {
+      "routine": {
+        "features": [
+          "age_at_index",
+          "bmi",
+          "systolic_bp",
+          "diastolic_bp"
+        ],
+        "development_patients": 19144,
+        "untouched_test_patients": 4781,
+        "development_cv_auroc_mean": 0.6776474071228689,
+        "development_cv_auroc_sd": 0.006158498060063529,
+        "test_auroc": 0.6799158038059341,
+        "test_pr_auc": 0.30306729936901255,
+        "test_brier_score": 0.11900789920299763,
+        "calibration": {
+          "intercept": -0.00010932553908262637,
+          "slope": 1.0060144675079037
+        },
+        "test_at_threshold_0_5": {
+          "threshold": 0.5,
+          "accuracy": 0.8473122777661577,
+          "balanced_accuracy": 0.514002819108786,
+          "sensitivity": 0.037604456824512536,
+          "specificity": 0.9904011813930593,
+          "confusion_matrix": {
+            "tn": 4024,
+            "fp": 39,
+            "fn": 691,
+            "tp": 27
+          }
+        },
+        "test_at_development_selected_threshold": {
+          "threshold": 0.15738689700437702,
+          "accuracy": 0.7050826186990169,
+          "balanced_accuracy": 0.6516211932261862,
+          "sensitivity": 0.575208913649025,
+          "specificity": 0.7280334728033473,
+          "confusion_matrix": {
+            "tn": 2958,
+            "fp": 1105,
+            "fn": 305,
+            "tp": 413
+          }
+        },
+        "bootstrap_95_ci": {
+          "auroc": {
+            "lower_95": 0.657320500343819,
+            "upper_95": 0.7046978747676736
+          },
+          "pr_auc": {
+            "lower_95": 0.2777850564265828,
+            "upper_95": 0.3367208566520594
+          },
+          "brier": {
+            "lower_95": 0.11643764190022549,
+            "upper_95": 0.12137226272874106
+          }
+        },
+        "test_auroc_change_from_routine": 0.0
+      },
+      "routine_plus_symptoms": {
+        "features": [
+          "age_at_index",
+          "bmi",
+          "systolic_bp",
+          "diastolic_bp",
+          "hirsutism",
+          "irregular_menstruation",
+          "amenorrhea",
+          "oligomenorrhea",
+          "acanthosis_nigricans"
+        ],
+        "development_patients": 19144,
+        "untouched_test_patients": 4781,
+        "development_cv_auroc_mean": 0.7102660596411576,
+        "development_cv_auroc_sd": 0.008853777287767624,
+        "test_auroc": 0.7043026030822348,
+        "test_pr_auc": 0.39058563474629504,
+        "test_brier_score": 0.11178806073686541,
+        "calibration": {
+          "intercept": 0.08213755908898941,
+          "slope": 1.0511523271117205
+        },
+        "test_at_threshold_0_5": {
+          "threshold": 0.5,
+          "accuracy": 0.8600711148295336,
+          "balanced_accuracy": 0.5593485130092409,
+          "sensitivity": 0.12952646239554316,
+          "specificity": 0.9891705636229388,
+          "confusion_matrix": {
+            "tn": 4019,
+            "fp": 44,
+            "fn": 625,
+            "tp": 93
+          }
+        },
+        "test_at_development_selected_threshold": {
+          "threshold": 0.14031563658161347,
+          "accuracy": 0.7082200376490274,
+          "balanced_accuracy": 0.6666534121020118,
+          "sensitivity": 0.6072423398328691,
+          "specificity": 0.7260644843711543,
+          "confusion_matrix": {
+            "tn": 2950,
+            "fp": 1113,
+            "fn": 282,
+            "tp": 436
+          }
+        },
+        "bootstrap_95_ci": {
+          "auroc": {
+            "lower_95": 0.6811006890431142,
+            "upper_95": 0.7276087125681382
+          },
+          "pr_auc": {
+            "lower_95": 0.35715692430166507,
+            "upper_95": 0.42705880697999504
+          },
+          "brier": {
+            "lower_95": 0.10863217993425907,
+            "upper_95": 0.1148793670490911
+          }
+        },
+        "test_auroc_change_from_routine": 0.02438679927630072
+      },
+      "routine_plus_symptoms_and_hormone_availability": {
+        "features": [
+          "age_at_index",
+          "bmi",
+          "systolic_bp",
+          "diastolic_bp",
+          "hirsutism",
+          "irregular_menstruation",
+          "amenorrhea",
+          "oligomenorrhea",
+          "acanthosis_nigricans",
+          "testosterone_available",
+          "fsh_available",
+          "lh_available",
+          "prolactin_available",
+          "dheas_available",
+          "shbg_available",
+          "amh_available"
+        ],
+        "development_patients": 19144,
+        "untouched_test_patients": 4781,
+        "development_cv_auroc_mean": 0.7249176539431872,
+        "development_cv_auroc_sd": 0.009606789442018,
+        "test_auroc": 0.7103633099024624,
+        "test_pr_auc": 0.4192716292123166,
+        "test_brier_score": 0.10890140869881758,
+        "calibration": {
+          "intercept": 0.002591451380294107,
+          "slope": 1.0082309402649705
+        },
+        "test_at_threshold_0_5": {
+          "threshold": 0.5,
+          "accuracy": 0.8659276302028864,
+          "balanced_accuracy": 0.5811403884638668,
+          "sensitivity": 0.17409470752089137,
+          "specificity": 0.9881860694068423,
+          "confusion_matrix": {
+            "tn": 4015,
+            "fp": 48,
+            "fn": 593,
+            "tp": 125
+          }
+        },
+        "test_at_development_selected_threshold": {
+          "threshold": 0.14101189713071344,
+          "accuracy": 0.7249529387157498,
+          "balanced_accuracy": 0.6719118178384045,
+          "sensitivity": 0.596100278551532,
+          "specificity": 0.7477233571252769,
+          "confusion_matrix": {
+            "tn": 3038,
+            "fp": 1025,
+            "fn": 290,
+            "tp": 428
+          }
+        },
+        "bootstrap_95_ci": {
+          "auroc": {
+            "lower_95": 0.6867971467150047,
+            "upper_95": 0.7322841645545061
+          },
+          "pr_auc": {
+            "lower_95": 0.38292465530740577,
+            "upper_95": 0.45653100369337524
+          },
+          "brier": {
+            "lower_95": 0.10537362900337521,
+            "upper_95": 0.11269623745245089
+          }
+        },
+        "test_auroc_change_from_routine": 0.030447506096528354
+      },
+      "routine_plus_symptoms_and_hormone_values": {
+        "features": [
+          "age_at_index",
+          "bmi",
+          "systolic_bp",
+          "diastolic_bp",
+          "hirsutism",
+          "irregular_menstruation",
+          "amenorrhea",
+          "oligomenorrhea",
+          "acanthosis_nigricans",
+          "testosterone_available",
+          "fsh_available",
+          "lh_available",
+          "prolactin_available",
+          "dheas_available",
+          "shbg_available",
+          "amh_available",
+          "testosterone_value",
+          "fsh_value",
+          "lh_value",
+          "prolactin_value",
+          "dheas_value",
+          "shbg_value",
+          "amh_value"
+        ],
+        "development_patients": 19144,
+        "untouched_test_patients": 4781,
+        "development_cv_auroc_mean": 0.7249245112968067,
+        "development_cv_auroc_sd": 0.008162530022723427,
+        "test_auroc": 0.7108096230881719,
+        "test_pr_auc": 0.4241286975563088,
+        "test_brier_score": 0.10849409186452608,
+        "calibration": {
+          "intercept": -0.039941388082420134,
+          "slope": 0.9860760558903717
+        },
+        "test_at_threshold_0_5": {
+          "threshold": 0.5,
+          "accuracy": 0.8661367914662205,
+          "balanced_accuracy": 0.5829834014000934,
+          "sensitivity": 0.17827298050139276,
+          "specificity": 0.987693822298794,
+          "confusion_matrix": {
+            "tn": 4013,
+            "fp": 50,
+            "fn": 590,
+            "tp": 128
+          }
+        },
+        "test_at_development_selected_threshold": {
+          "threshold": 0.15061897350693088,
+          "accuracy": 0.7485881614724953,
+          "balanced_accuracy": 0.6674716529424791,
+          "sensitivity": 0.5515320334261838,
+          "specificity": 0.7834112724587743,
+          "confusion_matrix": {
+            "tn": 3183,
+            "fp": 880,
+            "fn": 322,
+            "tp": 396
+          }
+        },
+        "bootstrap_95_ci": {
+          "auroc": {
+            "lower_95": 0.6862296570998417,
+            "upper_95": 0.7331285603074694
+          },
+          "pr_auc": {
+            "lower_95": 0.38698364601546265,
+            "upper_95": 0.46075282338225804
+          },
+          "brier": {
+            "lower_95": 0.10491822635489313,
+            "upper_95": 0.11239236364584271
+          }
+        },
+        "test_auroc_change_from_routine": 0.030893819282237778
+      }
+    },
+    "paired_stage_comparisons": {
+      "routine_plus_symptoms_minus_routine": {
+        "auroc": {
+          "lower_95": 0.014278851130900055,
+          "upper_95": 0.03392533389505266
+        },
+        "pr_auc": {
+          "lower_95": 0.06135333337099782,
+          "upper_95": 0.11036460234421912
+        }
+      },
+      "routine_plus_symptoms_and_hormone_availability_minus_routine_plus_symptoms": {
+        "auroc": {
+          "lower_95": 0.0009201867248222834,
+          "upper_95": 0.011267406899823695
+        },
+        "pr_auc": {
+          "lower_95": 0.01497407383046675,
+          "upper_95": 0.04246509568247336
+        }
+      },
+      "routine_plus_symptoms_and_hormone_values_minus_routine_plus_symptoms_and_hormone_availability": {
+        "auroc": {
+          "lower_95": -0.0026934160920926596,
+          "upper_95": 0.002612980309430029
+        },
+        "pr_auc": {
+          "lower_95": -0.0017029667392960523,
+          "upper_95": 0.01091083580645353
+        }
+      }
+    }
+  }
+}

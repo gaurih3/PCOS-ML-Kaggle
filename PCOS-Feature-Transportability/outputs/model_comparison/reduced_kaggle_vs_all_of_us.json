@@ -1,0 +1,122 @@
+{
+  "design": {
+    "objective": "Compare the same routine-feature model in Kaggle and All of Us",
+    "features": [
+      "age",
+      "bmi",
+      "systolic_bp",
+      "diastolic_bp"
+    ],
+    "age_range": "18-45 years",
+    "pregnancy_rule": "exclude Kaggle rows with Pregnant(Y/N) != 0; All of Us used its prespecified index-window pregnancy exclusion",
+    "plausibility_rules": {
+      "bmi": "10-100",
+      "systolic_bp": "60-260",
+      "diastolic_bp": "30-160"
+    },
+    "split": "stratified 80% development / 20% untouched test",
+    "development_validation": "5-fold stratified cross-validation",
+    "preprocessing": "median imputation with missingness indicators and scaling fitted inside each training fold",
+    "model": "logistic regression",
+    "participant_level_output_saved": false
+  },
+  "kaggle_cohort_audit": {
+    "source_rows": 541,
+    "pregnancy_positive_rows": 206,
+    "outside_age_18_45_rows": 5,
+    "rows_removed_by_any_eligibility_rule": 208,
+    "analysis_rows": 333,
+    "controls": 221,
+    "cases": 112,
+    "values_set_missing_by_plausibility_rule": {
+      "bmi": 0,
+      "systolic_bp": 1,
+      "diastolic_bp": 1
+    }
+  },
+  "kaggle_reduced_model": {
+    "random_seed": 42,
+    "test_fraction": 0.2,
+    "decision_threshold": 0.5,
+    "development_patients": 266,
+    "untouched_test_patients": 67,
+    "test_cases": 23,
+    "test_controls": 44,
+    "test_prevalence": 0.34328358208955223,
+    "development_cv_auroc_mean": 0.687619306982052,
+    "development_cv_auroc_sd": 0.0814173074465507,
+    "test_auroc": 0.6956521739130435,
+    "test_auroc_ci": {
+      "method": "test-set bootstrap percentile interval",
+      "requested_draws": 2000,
+      "valid_draws": 2000,
+      "lower_95": 0.5513100545393265,
+      "upper_95": 0.8310677272785286
+    },
+    "test_pr_auc": 0.5737745069291105,
+    "test_pr_auc_ci": {
+      "method": "test-set bootstrap percentile interval",
+      "requested_draws": 2000,
+      "valid_draws": 2000,
+      "lower_95": 0.3875993095689001,
+      "upper_95": 0.792351078151851
+    },
+    "test_pr_auc_over_prevalence": 1.6714300854021915,
+    "test_brier_score": 0.199708150520288,
+    "test_accuracy": 0.7164179104477612,
+    "test_balanced_accuracy": 0.6284584980237153,
+    "test_sensitivity": 0.34782608695652173,
+    "test_specificity": 0.9090909090909091,
+    "confusion_matrix": {
+      "tn": 40,
+      "fp": 4,
+      "fn": 15,
+      "tp": 8
+    }
+  },
+  "all_of_us_reference_model": {
+    "random_seed": 42,
+    "test_fraction": 0.2,
+    "decision_threshold": 0.5,
+    "development_patients": 20315,
+    "untouched_test_patients": 5079,
+    "development_cv_auroc_mean": 0.7134062609588201,
+    "development_cv_auroc_sd": 0.011049079007643375,
+    "test_auroc": 0.7114306706769948,
+    "test_pr_auc": 0.3915958954246296,
+    "test_brier_score": 0.14403593889584448,
+    "test_accuracy": 0.8027170702894271,
+    "test_balanced_accuracy": 0.5386292856021597,
+    "test_sensitivity": 0.0984251968503937,
+    "test_specificity": 0.9788333743539257,
+    "confusion_matrix": {
+      "tn": 3977,
+      "fp": 86,
+      "fn": 916,
+      "tp": 100
+    },
+    "test_cases": 1016,
+    "test_controls": 4063,
+    "test_prevalence": 0.20003937783028156,
+    "test_pr_auc_over_prevalence": 1.957594048092218
+  },
+  "comparison": {
+    "test_auroc_difference_kaggle_minus_all_of_us": -0.015778496763951377,
+    "test_pr_auc_difference_kaggle_minus_all_of_us": 0.1821786115044809,
+    "balanced_accuracy_difference_kaggle_minus_all_of_us": 0.08982921242155562,
+    "sensitivity_difference_kaggle_minus_all_of_us": 0.24940089010612804,
+    "specificity_difference_kaggle_minus_all_of_us": -0.06974246526301664,
+    "interpretation_limits": [
+      "The Kaggle test set is much smaller, so its estimates are less precise.",
+      "PR-AUC depends on outcome prevalence; compare PR-AUC lift over prevalence as well as raw PR-AUC.",
+      "Kaggle variables were collected in a research dataset, whereas All of Us variables came from pre-index routine EHR measurements.",
+      "This is a cross-dataset performance comparison, not external validation of one fitted model in the other dataset."
+    ]
+  },
+  "software": {
+    "python": "3.12.14",
+    "pandas": "2.2.3",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.9.1"
+  }
+}

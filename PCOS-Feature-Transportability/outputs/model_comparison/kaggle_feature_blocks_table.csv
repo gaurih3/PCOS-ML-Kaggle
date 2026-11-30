@@ -1,0 +1,7 @@
+feature_set,feature_count,mean_auroc,sd_auroc,mean_pr_auc,mean_balanced_accuracy,mean_auroc_gain_vs_routine,fraction_folds_auroc_gain_above_zero
+Routine only,4,0.704614,0.063497,0.552613,0.575525,0.000000,
++ General clinical,15,0.771034,0.062630,0.693227,0.699710,0.066420,0.820000
++ Laboratory,16,0.687324,0.069770,0.551458,0.598422,-0.017291,0.500000
++ Symptoms/menstrual,11,0.891683,0.048563,0.835615,0.825373,0.187069,1.000000
++ Imaging,9,0.902089,0.048449,0.857401,0.819362,0.197475,1.000000
+All features,39,0.923877,0.049955,0.877968,0.842726,0.219263,1.000000

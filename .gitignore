@@ -1,0 +1,17 @@
+.DS_Store
+.obsidian/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+service-account*.json
+data/
+outputs/cleaned_datasets/
+*.inspect.ndjson
+*.tmp
+*.log
+~$*

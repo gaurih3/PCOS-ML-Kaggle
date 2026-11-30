@@ -1,0 +1,197 @@
+{
+  "design": {
+    "objective": "Estimate the performance gain from feature-rich Kaggle measurements while holding cohort, split, preprocessing principles, and classifier constant",
+    "cohort": "nonpregnant patients age 18-45",
+    "split": "same stratified 80/20 split seed and row order as the reduced Kaggle model",
+    "development_validation": "5-fold stratified cross-validation",
+    "model": "L2-regularized logistic regression",
+    "preprocessing": "numeric median imputation and scaling; categorical most-frequent imputation and one-hot encoding; all fitted within training folds",
+    "timing_limit": "Kaggle does not identify whether predictors were measured before diagnosis; this is a research-dataset benchmark, not a deployable prospective model",
+    "participant_level_output_saved": false
+  },
+  "cohort_and_feature_audit": {
+    "source_rows": 541,
+    "analysis_rows": 333,
+    "controls": 221,
+    "cases": 112,
+    "predictor_count": 39,
+    "categorical_predictor_count": 8,
+    "numeric_predictor_count": 31,
+    "excluded_predictors": [
+      "Blood Group",
+      "PCOS (Y/N)",
+      "Patient File No.",
+      "Pregnant(Y/N)",
+      "QC Flags",
+      "QC Review Required",
+      "Sl. No",
+      "Source_Row"
+    ],
+    "values_set_missing_by_plausibility_rule": {
+      "bmi": 0,
+      "systolic_bp": 1,
+      "diastolic_bp": 1
+    },
+    "undocumented_cycle_code_5_rows": 1
+  },
+  "full_feature_names": [
+    "Age (yrs)",
+    "Weight (Kg)",
+    "Height(Cm)",
+    "BMI",
+    "Pulse rate(bpm)",
+    "RR (breaths/min)",
+    "Hb(g/dl)",
+    "Cycle(R/I)",
+    "Cycle length(days)",
+    "Marriage Status (Yrs)",
+    "No. of abortions",
+    "I beta-HCG(mIU/mL)",
+    "II beta-HCG(mIU/mL)",
+    "FSH(mIU/mL)",
+    "LH(mIU/mL)",
+    "FSH/LH",
+    "Hip(inch)",
+    "Waist(inch)",
+    "Waist:Hip Ratio",
+    "TSH (mIU/L)",
+    "AMH(ng/mL)",
+    "PRL(ng/mL)",
+    "Vit D3 (ng/mL)",
+    "PRG(ng/mL)",
+    "RBS(mg/dl)",
+    "Weight gain(Y/N)",
+    "Hair growth (Y/N)",
+    "Skin darkening (Y/N)",
+    "Hair loss(Y/N)",
+    "Pimples(Y/N)",
+    "Fast food (Y/N)",
+    "Reg.Exercise(Y/N)",
+    "BP_Systolic (mmHg)",
+    "BP_Diastolic (mmHg)",
+    "Follicle No. (L)",
+    "Follicle No. (R)",
+    "Avg. F size (L) (mm)",
+    "Avg. F size (R) (mm)",
+    "Endometrium (mm)"
+  ],
+  "full_feature_model": {
+    "random_seed": 42,
+    "test_fraction": 0.2,
+    "decision_threshold": 0.5,
+    "development_patients": 266,
+    "untouched_test_patients": 67,
+    "test_cases": 23,
+    "test_controls": 44,
+    "test_prevalence": 0.34328358208955223,
+    "development_cv_auroc_mean": 0.8997836912542795,
+    "development_cv_auroc_sd": 0.04832964489184318,
+    "test_auroc": 0.8774703557312253,
+    "test_auroc_ci": {
+      "method": "test-set bootstrap percentile interval",
+      "requested_draws": 2000,
+      "valid_draws": 2000,
+      "lower_95": 0.7695144376899696,
+      "upper_95": 0.9624505928853756
+    },
+    "test_pr_auc": 0.8611821048972802,
+    "test_pr_auc_ci": {
+      "method": "test-set bootstrap percentile interval",
+      "requested_draws": 2000,
+      "valid_draws": 2000,
+      "lower_95": 0.7319937690886914,
+      "upper_95": 0.95397757223547
+    },
+    "test_pr_auc_over_prevalence": 2.5086609142659904,
+    "test_brier_score": 0.12759283367831364,
+    "test_accuracy": 0.8507462686567164,
+    "test_balanced_accuracy": 0.8344861660079052,
+    "test_sensitivity": 0.782608695652174,
+    "test_specificity": 0.8863636363636364,
+    "confusion_matrix": {
+      "tn": 39,
+      "fp": 5,
+      "fn": 5,
+      "tp": 18
+    }
+  },
+  "reduced_feature_model_reference": {
+    "random_seed": 42,
+    "test_fraction": 0.2,
+    "decision_threshold": 0.5,
+    "development_patients": 266,
+    "untouched_test_patients": 67,
+    "test_cases": 23,
+    "test_controls": 44,
+    "test_prevalence": 0.34328358208955223,
+    "development_cv_auroc_mean": 0.687619306982052,
+    "development_cv_auroc_sd": 0.0814173074465507,
+    "test_auroc": 0.6956521739130435,
+    "test_auroc_ci": {
+      "method": "test-set bootstrap percentile interval",
+      "requested_draws": 2000,
+      "valid_draws": 2000,
+      "lower_95": 0.5513100545393265,
+      "upper_95": 0.8310677272785286
+    },
+    "test_pr_auc": 0.5737745069291105,
+    "test_pr_auc_ci": {
+      "method": "test-set bootstrap percentile interval",
+      "requested_draws": 2000,
+      "valid_draws": 2000,
+      "lower_95": 0.3875993095689001,
+      "upper_95": 0.792351078151851
+    },
+    "test_pr_auc_over_prevalence": 1.6714300854021915,
+    "test_brier_score": 0.199708150520288,
+    "test_accuracy": 0.7164179104477612,
+    "test_balanced_accuracy": 0.6284584980237153,
+    "test_sensitivity": 0.34782608695652173,
+    "test_specificity": 0.9090909090909091,
+    "confusion_matrix": {
+      "tn": 40,
+      "fp": 4,
+      "fn": 15,
+      "tp": 8
+    }
+  },
+  "comparison": {
+    "test_auroc_gain_full_minus_reduced": 0.18181818181818188,
+    "test_pr_auc_gain_full_minus_reduced": 0.2874075979681697,
+    "balanced_accuracy_gain_full_minus_reduced": 0.2060276679841898,
+    "sensitivity_gain_full_minus_reduced": 0.4347826086956522,
+    "specificity_gain_full_minus_reduced": -0.022727272727272707,
+    "paired_test_set_uncertainty": {
+      "test_auroc_gain_full_minus_reduced": 0.18181818181818188,
+      "test_auroc_gain_ci": {
+        "method": "paired test-set bootstrap percentile interval",
+        "requested_draws": 2000,
+        "valid_draws": 2000,
+        "lower_95": 0.017041901188242597,
+        "upper_95": 0.3464451554543017,
+        "bootstrap_fraction_above_zero": 0.983
+      },
+      "test_pr_auc_gain_full_minus_reduced": 0.2874075979681697,
+      "test_pr_auc_gain_ci": {
+        "method": "paired test-set bootstrap percentile interval",
+        "requested_draws": 2000,
+        "valid_draws": 2000,
+        "lower_95": 0.06642158575216962,
+        "upper_95": 0.46564532085976973,
+        "bootstrap_fraction_above_zero": 0.9965
+      }
+    },
+    "interpretation_limits": [
+      "Both models use the same small untouched test set, so performance differences remain imprecise.",
+      "The full model contains symptoms, hormones, and ultrasound findings that may have been collected during diagnostic workup.",
+      "The comparison estimates the value of the feature-rich Kaggle measurement set; it does not establish prospective clinical utility.",
+      "One undocumented Cycle(R/I) code is retained as its own category and reported in the audit."
+    ]
+  },
+  "software": {
+    "python": "3.12.14",
+    "pandas": "2.2.3",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.9.1"
+  }
+}
