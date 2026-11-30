@@ -690,3 +690,16 @@ current results without sending scattered JSON files or participant-level data.
 **Plan for next step:** Share the notebook with Dr. Jeong for review and wait
 for guidance on final study framing and whether additional public datasets are
 needed.
+
+## 2026-11-30 — Public reproducibility repository organized
+
+**Event:** Organized the existing GitHub repository into separate Kaggle and
+feature-transportability folders and published the audited code, notebooks,
+aggregate results, figures, harmonization workbook, and manuscript draft. Raw
+and cleaned patient-level datasets remain excluded by `.gitignore`.
+
+**Purpose:** Keep the original Kaggle project distinct while making the broader
+clinical-transportability study reproducible and easy to review.
+
+**Plan for next step:** Send the consolidated results notebook to Dr. Jeong and
+use his feedback to finalize the manuscript scope.
